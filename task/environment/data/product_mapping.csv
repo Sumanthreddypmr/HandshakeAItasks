@@ -1,0 +1,13 @@
+canonical_id,pos_sku,ecommerce_sku,wholesale_code,category,product_name
+PROD-001,POS-A001,EC-001,WH/001,electronics,Wireless Mouse
+PROD-002,POS-A002,EC-002,WH/002,electronics,USB-C Hub
+PROD-003,POS-A003,EC-003,WH/003,electronics,Mechanical Keyboard
+PROD-004,POS-B001,EC-004,WH/004,office_supplies,Notebook Pack
+PROD-005,POS-B002,EC-005,WH/005,office_supplies,Ballpoint Pens 12pk
+PROD-006,POS-B003,EC-006,WH/006,office_supplies,Desk Organizer
+PROD-007,POS-C001,EC-007,WH/007,furniture,Standing Desk
+PROD-008,POS-C002,EC-008,WH/008,furniture,Ergonomic Chair
+PROD-009,POS-C003,EC-009,WH/009,furniture,Monitor Arm
+PROD-010,POS-D001,EC-010,WH/010,peripherals,Webcam HD
+PROD-011,POS-D002,EC-011,WH/011,peripherals,USB Microphone
+PROD-012,POS-D003,EC-012,WH/012,peripherals,Noise-Cancel Headset

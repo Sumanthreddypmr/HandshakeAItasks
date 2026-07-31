@@ -1,0 +1,35 @@
+artifacts = ["/app/output/reconciled_ledger.json", "/app/output/anomaly_report.json"]
+
+[task]
+name = "dynamo/multi-source-reconciliation"
+description = "Build an ETL pipeline reconciling POS, ecommerce, and wholesale transactions with deduplication and anomaly detection"
+
+[metadata]
+# --- Pre-seeded for you when this repo was created — DO NOT EDIT ---
+category = "Data Processing and ETL"
+subcategory = "ETL Pipelines"
+# --- Fixed for this dataset — LEAVE AS-IS ---
+model_tested = "Opus-4.8"
+agent_tested = "Terminus-2"
+# --- You fill these in ---
+task_objective = ["implement", "transform"]
+artifact_type = ["single_script_or_program", "dataset_or_tabular_file"]
+expert_time_estimate_hours = 1.5
+difficulty_explanation = "Requires parsing three distinct data formats (CSV, JSONL, XML), implementing cross-source deduplication logic with fuzzy reference matching, applying date-keyed currency conversion, computing population statistics per category, and producing two interdependent outputs with precise schemas. The cascading dependencies between normalization, deduplication, aggregation, and anomaly detection mean an error in any stage propagates forward."
+solution_explanation = "Parse each source into a common transaction schema using format-specific readers, normalize product IDs via lookup table, convert amounts using daily exchange rates, deduplicate by matching numeric reference suffixes across POS/ecommerce on same date and product, aggregate by (date, category), then compute per-category population stddev to flag outliers above mean+2σ."
+verification_explanation = "Tests validate output structure, metadata counts, total revenue within tolerance, correct deduplication count, proper sorting, anomaly detection thresholds, and schema conformance without checking exact floating-point equality on individual records."
+
+[verifier]
+timeout_sec = 180.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []
